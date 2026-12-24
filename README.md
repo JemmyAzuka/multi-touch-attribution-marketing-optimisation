@@ -32,6 +32,8 @@ sql/
     attribution_results.sql
   analysis/
     channel_roas.sql
+    dashboard_kpis.sql
+    attribution_model_comparison.sql
     budget_allocation_scenario.sql
   quality/
     data_quality_audit.sql
@@ -42,7 +44,7 @@ sql/
 | File | Purpose |
 |---|---|
 | `sql/attribution/attribution_results.sql` | Attribution view with First-Touch, Last-Touch, Linear and Time-Decay models. |
-| `sql/analysis/channel_roas.sql` | Compares attributed revenue with channel marketing spend for each model. |
+| `sql/analysis/dashboard_kpis.sql` | Returns headline journey, touchpoint, revenue, spend and overall ROAS metrics. |\n| `sql/analysis/attribution_model_comparison.sql` | Summarises revenue and conversion credit by attribution model for charting. |\n| `sql/analysis/channel_roas.sql` | Compares attributed revenue with channel marketing spend for each model. |
 | `sql/analysis/budget_allocation_scenario.sql` | Produces an illustrative ROAS-weighted budget split. |
 | `sql/quality/data_quality_audit.sql` | Checks missing touchpoints and repeated source records. |
 
@@ -68,3 +70,16 @@ The budget allocation query is an illustrative heuristic based on historical ROA
 
 - [Open the live Softr dashboard](https://attribution-hub.mysoftr.app)
 - [View the Supabase project](https://supabase.com/dashboard/project/ruuntetcosotlvschait)
+
+
+## Suggested Softr dashboard layout
+
+Build the dashboard from the following read-only reporting blocks, using the matching SQL outputs as the data source:
+
+1. **KPI cards:** total journeys, total conversion revenue, total marketing spend and overall ROAS from `dashboard_kpis.sql`.
+2. **Attribution comparison:** a bar chart of attributed revenue by model from `attribution_model_comparison.sql`.
+3. **Channel performance:** a table sourced from `channel_roas.sql`, with attribution model and channel filters where supported.
+4. **Budget scenario:** a table sourced from `budget_allocation_scenario.sql`; keep the proposed budget input clearly labelled as a scenario assumption.
+5. **Data quality:** retain `data_quality_audit.sql` as an internal check rather than a headline performance chart.
+
+The current sample data returns six journeys, 16 touchpoints, $4,400 in conversion revenue and $11,500 in recorded marketing spend (currency units follow the sample data). Overall sample ROAS is 0.38. This is a small demonstration dataset, not a performance benchmark. The dashboard KPI query is all-time; if date filters are added, apply matching reporting windows to conversion revenue and spend.
