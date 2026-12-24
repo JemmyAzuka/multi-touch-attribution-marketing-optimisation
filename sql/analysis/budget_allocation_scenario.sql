@@ -8,7 +8,7 @@
 WITH parameters AS (
     SELECT
         'Linear'::TEXT AS selected_model,
-        34500.00::NUMERIC AS proposed_total_budget
+        10000.00::NUMERIC AS proposed_total_budget
 ),
 spend_by_channel AS (
     SELECT channel_id, SUM(amount) AS historical_spend
