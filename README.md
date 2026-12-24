@@ -46,7 +46,7 @@ sql/
 | `sql/analysis/budget_allocation_scenario.sql` | Produces an illustrative ROAS-weighted budget split. |
 | `sql/quality/data_quality_audit.sql` | Checks missing touchpoints and repeated source records. |
 
-The attribution view definition was recovered from the live Supabase database. The ROAS, budget scenario and data-quality scripts are **new analysis queries** added for this portfolio repository; they were tested as read-only queries against the project database.
+The attribution view definition was recovered from the live Supabase database. The ROAS, budget scenario and data-quality scripts are **new analysis queries** added for this portfolio repository and tested against the project database.
 
 ## Running the SQL
 
@@ -56,13 +56,13 @@ The attribution view definition was recovered from the live Supabase database. T
 4. Review and run `sql/attribution/attribution_results.sql` to create the attribution view.
 5. Run the analysis and quality-check queries.
 
-Do not run the schema or seed scripts against the existing live project without first checking the current database and avoiding duplicate inserts.
+The seed scripts now contain the deduplicated sample dataset. Run them only against a fresh database; do not rerun them against a populated database because they insert fixed IDs and records.
 
 ## Data-quality note
 
-The current sample database contains repeated touchpoint and marketing-spend records, and some journeys have no touchpoints. These issues affect attribution and ROAS results. The audit query is included so the data can be checked before interpreting the figures as business performance.
+The live sample database has been cleaned of the repeated journey, touchpoint and marketing-spend rows found in the initial audit. The current dataset contains six journeys, 16 touchpoints and four channel-spend records. All six journeys have touchpoints, and the duplicate-group checks return zero. The audit query is included to check for future data issues.
 
-The budget allocation query is an illustrative heuristic based on historical ROAS. It is not a causal model or a statistically optimised spend recommendation.
+The budget allocation query is an illustrative heuristic based on historical ROAS. It is not a causal model or a statistically optimised spend recommendation. Results should be interpreted as sample analysis, not proof of real campaign performance.
 
 ## Project links
 
