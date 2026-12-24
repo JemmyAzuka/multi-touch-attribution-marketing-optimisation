@@ -22,6 +22,7 @@ An independent marketing analytics project built with **Supabase, PostgreSQL, SQ
 ```text
 database/
   01_schema.sql
+  02_reporting_views.sql
 data/
   seed_channels.sql
   seed_journeys.sql
@@ -43,6 +44,7 @@ sql/
 
 | File | Purpose |
 |---|---|
+| `database/02_reporting_views.sql` | Creates secure dashboard views for KPIs, attribution comparison and channel ROAS. |
 | `sql/attribution/attribution_results.sql` | Attribution view with First-Touch, Last-Touch, Linear and Time-Decay models. |
 | `sql/analysis/dashboard_kpis.sql` | Returns headline journey, touchpoint, revenue, spend and overall ROAS metrics. |\n| `sql/analysis/attribution_model_comparison.sql` | Summarises revenue and conversion credit by attribution model for charting. |\n| `sql/analysis/channel_roas.sql` | Compares attributed revenue with channel marketing spend for each model. |
 | `sql/analysis/budget_allocation_scenario.sql` | Produces an illustrative ROAS-weighted budget split. |
@@ -83,3 +85,16 @@ Build the dashboard from the following read-only reporting blocks, using the mat
 5. **Data quality:** retain `data_quality_audit.sql` as an internal check rather than a headline performance chart.
 
 The current sample data returns six journeys, 16 touchpoints, $4,400 in conversion revenue and $11,500 in recorded marketing spend (currency units follow the sample data). Overall sample ROAS is 0.38. This is a small demonstration dataset, not a performance benchmark. The dashboard KPI query is all-time; if date filters are added, apply matching reporting windows to conversion revenue and spend.
+
+
+## Dashboard reporting views and access
+
+The live Supabase database now includes three read-only reporting views:
+
+- `public.dashboard_kpis` — headline journey, touchpoint, revenue, spend and ROAS metrics.
+- `public.attribution_model_comparison` — attributed revenue and conversion credit by model.
+- `public.channel_roas` — attributed revenue, spend and ROAS by model and channel.
+
+The existing `public.attribution_results` view and the three reporting views use PostgreSQL `security_invoker`, so the querying role's table permissions and row-level security apply. Direct SELECT access to these views is currently limited to the database `postgres` and `service_role` roles; it has been revoked from `anon` and `authenticated`. Confirm the exact PostgreSQL role used by the Softr connection before granting it read access. Do not expose the `service_role` key or database superuser credentials in a client-side app.
+
+The reporting views were tested against the cleaned sample data. They return six journeys, 16 touchpoints, $4,400 in conversion revenue, $11,500 in spend and 0.38 overall ROAS. These are demonstration figures.
